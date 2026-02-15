@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "YouTube Shorts Skill Configuration",
+  "description": "Configuration for YouTube Shorts automation",
+  "properties": {
+    "project_path": {
+      "type": "string",
+      "description": "Path to YouTube Shorts automation project",
+      "default": "/root/.openclaw/workspace/youtube-shorts-automation"
+    },
+    "auto_upload": {
+      "type": "boolean",
+      "description": "Automatically upload after generation",
+      "default": false
+    },
+    "add_subtitles": {
+      "type": "boolean",
+      "description": "Add subtitles to video",
+      "default": true
+    },
+    "generate_thumbnail": {
+      "type": "boolean",
+      "description": "Generate thumbnail",
+      "default": true
+    },
+    "privacy_status": {
+      "type": "string",
+      "enum": ["private", "public", "unlisted"],
+      "default": "private"
+    }
+  }
+}

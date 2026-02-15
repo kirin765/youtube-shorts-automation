@@ -1,0 +1,105 @@
+{
+  "name": "YouTube Shorts Daily Pipeline",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      },
+      "id": "schedule",
+      "name": "Daily Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "command": "python3",
+        "arguments": ["scripts/orchestrator.py", "--run"],
+        "cwd": "/root/.openclaw/workspace/youtube-shorts-automation",
+        "timeout": 300
+      },
+      "id": "run_pipeline",
+      "name": "Run Pipeline",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "subject": "YouTube Shorts Uploaded Successfully",
+        "body": "Your YouTube Shorts video has been uploaded! Video ID: {{ $json.video_id }}"
+      },
+      "id": "success_email",
+      "name": "Success Notification",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 1,
+      "position": [750, 200]
+    },
+    {
+      "parameters": {
+        "subject": "YouTube Shorts Pipeline Failed",
+        "body": "Pipeline failed: {{ $json.error }}"
+      },
+      "id": "error_email",
+      "name": "Error Notification",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 1,
+      "position": [750, 400]
+    },
+    {
+      "parameters": {
+        "data": {
+          "operation": "switch",
+          "value1": "={{ $json.success }}",
+          "cases": {
+            "true": [
+              "success_email"
+            ],
+            "false": [
+              "error_email"
+            ]
+          }
+        }
+      },
+      "id": "router",
+      "name": "Router",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 1,
+      "position": [650, 300]
+    }
+  ],
+  "connections": {
+    "Daily Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run Pipeline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Pipeline": {
+      "main": [
+        [
+          {
+            "node": "Router",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {},
+  "id": "youtube-shorts-pipeline"
+}

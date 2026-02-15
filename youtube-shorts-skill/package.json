@@ -1,0 +1,22 @@
+{
+  "name": "@openclaw/youtube-shorts",
+  "version": "1.0.0",
+  "description": "YouTube Shorts automation for OpenClaw",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.0"
+  },
+  "openclaw": {
+    "skills": {
+      "youtube-shorts": {
+        "enabled": true
+      }
+    }
+  }
+}

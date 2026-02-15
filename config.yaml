@@ -1,0 +1,57 @@
+youtube:
+  client_id: ""
+  client_secret: ""
+  refresh_token: ""
+  token_file: "credentials/youtube-token.json"
+  credentials_file: "credentials/youtube-credentials.json"
+
+elevenlabs:
+  api_key: ""
+  voice_id: "EXAVITQu4vr4xnSDxMaL"
+  model: "eleven_monolingual_v1"
+  stability: 0.5
+  similarity_boost: 0.75
+
+pexels:
+  api_key: ""
+
+openai:
+  api_key: ""
+  base_url: "https://api.openai.com/v1"
+  model: "gpt-4"
+  temperature: 0.8
+  max_tokens: 500
+
+pipeline:
+  max_duration: 60
+  min_duration: 30
+  output_fps: 30
+  output_resolution: "1080x1920"
+  output_format: "mp4"
+  video_codec: "libx264"
+  audio_codec: "aac"
+  bitrate: "2000k"
+  
+folders:
+  project_root: "/project"
+  scripts: "/project/scripts"
+  audio: "/project/audio"
+  video: "/project/video"
+  output: "/project/output"
+  thumbnails: "/project/thumbnails"
+  temp: "/project/temp"
+  logs: "/project/logs"
+
+topics:
+  categories:
+    - tech
+    - lifestyle
+    - education
+    - entertainment
+    - motivation
+  number_of_ideas: 5
+
+scheduler:
+  enabled: true
+  timezone: "Asia/Seoul"
+  time: "00:00"

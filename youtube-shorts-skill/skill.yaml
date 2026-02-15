@@ -1,0 +1,14 @@
+name: youtube-shorts
+version: 1.0.0
+description: YouTube Shorts generation and upload automation
+author: kirin765
+homepage: https://github.com/kirin765/youtube-shorts-automation
+tags:
+  - youtube
+  - shorts
+  - automation
+  - video
+license: MIT
+runtime: node
+entryPoint: dist/main.js
+configSchema: config/schema.json

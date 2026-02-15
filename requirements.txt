@@ -1,0 +1,8 @@
+openai>=1.0.0
+elevenlabs>=1.0.0
+pexels>=5.0.0
+google-api-python-client>=2.100.0
+google-auth-oauthlib>=1.0.0
+pyyaml>=6.0
+pillow>=10.0.0
+requests>=2.31.0
